@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content ="widtth = device-width, initial-scale=1.0">
+        <title>BookNest-Books</title>
+        <link rel = "stylesheet" href = "{{url_for('static',filename='css/style.css')}}">
+
+    </head>
+    <body>
+    <aside class ="sidebar">
+        <h2>BookNest</h2>
+        <nav>
+            <a href ="/"class="nav-link">Dashboard</a>
+            <a href ="/books" class="nav-link active"> Books </a>
+            <a href ="/students" class=""nav-link>Students</a>
+            <a href ="/issue" class="nav-link">Issue Books</a>
+            <a href ="/history" class="nav-link">History</a>
+
+        </nav>
+        <div class = "sidebar-footer">Library MANAGEMENT
+            <br>Version  1.0
+        </div>
+    </aside>
+    <main class = "main-content">
+        <header class = "topbar"
+        <div><h2>Book Management</h2><p>Manage your library collection</p></div>
+        <div  class = "admin-profile"><div class = "avatar">A</div>Admin</div>
+        </header>
+        <section class ="content-card">
+            <div class = "section-header">
+                <div><h2>Add New Book</h2><p>
+                    Enter the book details below
+                </p></div>
+                <from action="/add_book" method ="POST" class ="form-grid">
+                    <div class ="form-group">
+                        <label>Book Name</label>
+                        <input type = "text" name="title" placehholder="Enter book name" required>
+
+                    </div>
+                    <div class = "form-group">
+                        <label>Author</label>
+                        <input type = "text" name = "author" placeholder = "Enter author name" required>
+
+                        </div>
+                        <div class = "form-group">
+                            <label>Category</label>
+                            <imput type = "text" name = "category" placeholder = "Enter Category" required>
+                                
+                        </div>
+                    </div>
+
+                </from>
+            </div>
+        </section>
+    </main>
+    </body>
+</html>
