@@ -28,6 +28,69 @@
             </div>
             <div class =" admin-profile"><div class = "avatar">A</div>ADMIN</div>
         </header>
-        <section class ="stats-container"
+        <section class ="stats-container">
+            <div  class=""stat-card"><p>TOTAL BOOKS</p><h2>{{total_books | default(250)}}</h2>
+                <span>BOOKS in library</span></div>
+            <div  class=""stat-card"><p>Available Books</p><h2>{{available_books | default(250)}}</h2>
+                <span>Ready to issue </span></div>
+            <div  class=""stat-card"><p>Issued Books</p><h2>{{issued_books | default(250)}}</h2>
+                <span>Currently borrowed</span></div>
+            <div  class=""stat-card"><p>Total students</p><h2>{{total_students | default(250)}}</h2>
+                <span>Registered students</span></div>
+        </section>    
+        </section class = "content-card">  
+           <div class = "section header">
+            <div><h2>Recent Books</h2><p>Recently added books to your library</p></div>
+            <a href = "/books" class = "primary-btn">+Add New Book</a>
+           </div>
+
+           <div class = "table-container">
+            <table>
+                <thead>
+                    <tr><th>Book ID</th><th>Book name </th>
+                    <th>Author</th><th>Category</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {%for book in recent_books | default([],true)%}
+                    <tr>
+                        <td>{{book.id}}</td>
+                        <td>{{book.title}}</td>
+                        <td>{{book.author}}</td> 
+                        <td>{{book.category}}</td>
+                        <td><span class ="status{{'available' if book.status == 'Available' else 'issued'}}">
+                            {{book.status}}
+                        </span></td>    
+                 
+                    </tr>
+                    {%else%}
+                    <tr>><td>#B001</td><td>Atomic Habits</td><td>James Clear</td>
+                         <td>self Help</td><td><span class ="status available">Available</span></td></tr>
+
+                    <tr><td>#B002</td><td>Rich Dad Poor Dad</td><td>Robert Kiyosaki</td><td>Finance</td><td>
+                        <span class ="status issued">Issued</span></td></tr>
+
+                    <tr><td>#B003</td><td>Ikigai</td><td>Hector Garcia</td><td>Self Help</td></tr>  
+                    
+                       <td> <span class="status available">Available</span></td></tr>
+
+                </tbody>
+            </table>
+           </div>
+        </section>    
+        </section class = "quick-actions">
+        <h2>Quick Actions</h2>
+        <div class = "actions-container">
+            <a href = "/books" class = "action-card>"<h3>Manage Books</h3>
+                <p>Add,edit and delete books</p></a>
+
+            <a href = "/students" class="action-card"><h3>Issue a Book</h3>
+            <p>Issue books to students</p></a> 
+
+            < a href ="/history" class="action-card"<h3>View History</h3><p>Check issue and return records</p></div></a>
+        </div>
+    </section>
+     <footer class = "footer">BOOKNEST LIBRARY MANAGEMENT SYSTEM</footer>
     </main>
+    <script src="{{url_for('ststic',filename='js/script.js')}}"></script>
 </body>
+</html>
