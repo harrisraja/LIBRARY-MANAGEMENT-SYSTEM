@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang ="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0">
+    <title>BookNest-History</title>
+    <link rel = "stylesheet",href="{{url_for('static',filename = 'css/style.css')}}">
+
+</head>
+<body>
+<aside class = "sidebar">
+    <h2>BookNest</h2>
+    <nav>
+        <a href ="/" class = "nav-link">Dashboard</a>
+        <a href ="/books" class = "nav-link">Books</a>
+        <a href = "/students" class=""nav-link">Students</a>
+        <a href ="/issue" class = "nav-link">IssueBooks</a>
+        <a href ="/history" class ="nav-link active">History</a>
+    </nav>
+    <div class = "sidebar-footer">Library Management<br>Version 1.0</div>
+
+</aside>
+<main class ="main-content">
+    <header class ="topbar">
+        <div><h2>Library History</h2>
+        <p>Track issued and returned books</p></div>
+    </header>
+    <section class = "stats-container">
+        <div class = "stat-card"><p>
+        Total Transactions    
+        </p><h2>{{total_transactions|default(0)}}</h2>
+        <span>All records</span>
+    </div>
+    <div class ="stat-card"<p>Currently Issued</p><h2>{{currently_issued | default(0)}}</h2>
+        <span>Nont yet returned</span></div>
+    <div class ="stat"><p>ReturnedBooks</p>
+    <h2>{{returned_books|default(0)}}</h2>
+<span>Successfully returned</span></div>
+    <div class = "stat-card"><p>Overdue Books</p>
+    <h2>{{overdue_books|default(0)}}</h2><span>
+        Past return state
+    </span></div>
+    </section>
+    <section class="content-card">
+        <div class = "section-header">
+            <div><h2>Transaction History</h2><p>All book issue and return records</p></div>
+            <input type = "text" id ="historysearch"
+            class = "search-input" placeholder = "Search records...">
+
+        </div>
+        <div class = "table-conatiner">
+            <table id ="historyTable">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in hostory | default([],true)%}
+                    <tr>
+                        <td>{{record.id}}</td>
+                        <td>{{record.student_name}}</td>
+                        <td>{{record.book}}</td>
+                        <td>{{record.iisue_date}}</td>
+                        <td>{{record.return_date</td>
+                        <td><span class ="status{{'available' if record.status=='Returned' else 'issued'}}">
+                            {{record.status}}
+                        </span></td>
+                    </tr>
+                    {%else%}
+                    <tr><td colspan = "6">
+                        No transaction records available yet.
+                    </td></tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src = "{{url_for('static',filename='js/script.js')}}">
+    
+</script>
+</body>
+</html>

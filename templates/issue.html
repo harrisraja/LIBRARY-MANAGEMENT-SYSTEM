@@ -30,9 +30,53 @@
             <div class ="section-header">
                 <div><h2> Issue a Book <p> Fill in the details to issue a book </p></h2></div>
                 <form action ="/issue_book"mehod = "POST" class ="form-grid">
-                    <div classss="form-group"></div>
+                    <div class="form-group">
+                        <label>select Student</label>
+                        <select name ="student_id"required>
+                            <option value ="">choose a Student
+                                {% for student in students[],true%}
+                                <option value = "{{student.student_id}}">
+                                    {{student.name}} ({{student.student_id}})
+                                </option>
+                                {%endfor%}
+                           
+                        </select>
+                    </div>
+                    <div class = "form-group">
+                        <label>Select Book</label>
+                        <select name = "book_id"required>
+                            <option value ="">Choose a book</option>
+                            {%for book in books| default[],true %}
+                            {%if book.available > 0 %}
+                            <option value ="{{book.id}}">
+                                {{bbok.title}} ({{book.available}}available)
+
+                            </option>
+                            {%endif%}
+                            {%endif%}
+                        </select>
+                    </div>
+                    <div class = "form-group">
+                        <label>ReturnDate</label>
+                        <input type = "date" name ="return_date"required>
+
+                    </div>
+                    <button type = "submit" class = "primary-btn">
+                        Issue Book
+                    </button>
+
                 </form>
             </section>
-     </main>
-    </body>
+            <section class = "content-card">
+                <h2>Issue Instructions</h2>
+                <ul class = instructions">
+                </ul>
+                <li> select a registered student</li>
+                <li> Choose a book with available copies.</li>
+                <li>Enter the issue and expected return dates</li>
+                <li>click issue book to submit the record</li>
+            </section>
+</main>
+<script src="{{url_for('static',filename='js/script.js')}}"></script>
+</body>
 </html>
