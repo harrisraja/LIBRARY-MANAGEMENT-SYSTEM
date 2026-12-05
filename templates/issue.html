@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset  = "UTF-8">
+        <meta name ="vieport" content = "width =device-width, initial-scale 1.0">
+        <title>BookNest - Issue Books</title>
+        <link rel = "stylesheet" href = "{{url_for('static',filename = 'css/style.css')}}">
+
+    </head>
+    <body>
+       <aside class = "sidebar">
+        <h2>BookNest</h2>
+        <nav>
+            <a href = "/" class ="nav-link">Dashboard</a>
+            <a href ="/books" class ="nav-link">Books</a>
+            <a href ="/Students" class ="nav-link">Students</a>
+            <a href ="/issue" class ="nav-link active">Issue Books</a>
+            <a href ="/history" class ="nav-link">History</a>
+
+        </nav>
+        <div class = "sidebar-footer">Library Management<br> Version 1.0</div>
+       </aside>
+     <main class ="main-content">
+        <header class ="topbar">
+            <div><h2>IssueBooks</h2><p> Issue books to registered students</p></div>
+            <div class ="admin-profile">
+                <div class ="avatar">A</div>Admin
+            </div>
+        </header>=
+            <div class ="section-header">
+                <div><h2> Issue a Book <p> Fill in the details to issue a book </p></h2></div>
+                <form action ="/issue_book"mehod = "POST" class ="form-grid">
+                    <div classss="form-group"></div>
+                </form>
+            </section>
+     </main>
+    </body>
+</html>
