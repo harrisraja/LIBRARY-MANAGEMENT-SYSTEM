@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang = "english">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width =device-width,initial-scale=1.0">
+        <title>BookNest-Students</title>
+        <link rel = "stylesheet"href="{{url_for('static',filename='css/style.css')}}">
+
+    </head>
+    <body>
+
+    </body>
+    <aside class = "sidebar">
+        <h2>BookNest</h2>
+        <nav>
+            <a href ="/" class="nav-link">Dashboard</a>
+            <a href ="/book" class ="nav-link">Books</a>
+            <a href ="/students" class ="nav-link">Students</a>
+            <a href ="issue" class = "nav-link">Issue</a>
+            <a href ="/history" class ="nav-link">History</a>
+
+        </nav>
+        <div class ="sidebar-footer">LibraryManagement<br>version 1.0</div>
+    </aside>
+    <main class ="main-content">
+        <header class=""topbar">
+        <div>
+            <h2>Student Management</h2>
+            <p>Manage registered library students</p>
+        </div>
+    <div class="admin-profile"><div class ="avatar">
+        A</div>"</header>
+        <section class ="content-card">
+            <div class ="section-header"><div><h2>
+                RegisterNewStudent</h2>
+            <p>Enter student information</p></div>
+            </div>
+            <form action ="/add_student" method="POST" class ="form-grid">
+             <div class ="form-group">
+                <label>StudentName</label>
+                <input type = "text" name ="name" placeholder ="Enter student name" required>
+
+             </div> 
+             <div class ="form-group">
+                <label>
+                    student ID
+                </label>
+                <input type ="text" name = "student_id" placeholder ="Enter Student ID"required>
+
+             </div>
+             <div class ="form-group">
+                <label>Email</label>
+                <input type ="email" name ="email" placeholder ="Enter email address">
+
+             </div> 
+             <div class ="form-group">
+                <label>Phone Number</label>
+                <input type ="tel" name=""phone" placeholder ="Enter phone number">
+
+             </div> 
+             <div class ="form-group">
+                <label>Department</label>
+                <input type ="text" name ="department" placeholder ="Enter Department">
+
+             </div>
+             <button type ="submit" class=""primary-btn">Register Student</button>
+
+            </form>
+        </section>
+        <section class ="content-card">
+            <div class="section-header">
+                <div><h2>Registered Students</h2>
+                <p>Studentrecords</p></div>
+                <input type ="text" id ="studentSearch"
+                class=""search-input" placeeholder="searchstudents...">
+
+            </div>
+            <div class ="table-container">
+                <table id ="studentsTable">
+                    <thead>
+                        <tr><th>ID</th>
+                        <th>name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                    </tr>
+                    </thead>
+                    {% for student in students | default[],true %}
+                    <tr>
+                        <td>{{student.student_id}}</td>
+                        <td>{{student.name}}</td>
+                        <td>{{student.email}}</td>
+                        <td>{{studennt.phone}}</td>
+                        <td>{{student.department</td>
+
+                    </tr>
+                    {%else%}
+                    <tr><td colspan ="5"> No students registered yet.</td></tr>
+
+                    {%elsefor%}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+</main>
+<script src="url_for('static',filename='js/script.js')}}">
+</script>
+</body>
+</html>

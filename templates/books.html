@@ -48,11 +48,55 @@
                             <imput type = "text" name = "category" placeholder = "Enter Category" required>
                                 
                         </div>
-                    </div>
+                        <div class ="form-group">
+                            <label>Quantity></label>
+                            <input type ="number" name ="quantity" min = "1" value = "1" required>
 
+                        </div>
+                        <div class = "form-group">
+                            <label>Publisher</label>
+                            <input type ="text" name ="publisher"placeholder="Enter Publisher">
+
+                        </div>
+                        <button type ="submit" class = "primary-btn">AddBook</button>
+
+        
                 </from>
+            
+        </section>
+        <section class = "content-card">
+            <div class = "section-header">
+                <div><h2>All Books</h2><p>Books available in the library</p></div>
+                <input type ="text" id = "bookSearch" placeholder = "Search books..." class = "search-input">
+
+            </div>
+
+            <div class = "table-container">
+                <table id ="booksTable">
+                    <thead>
+                        <tr><th>ID</th><th>Book Name</th><th>Author</th>
+                        <th>Category</th><th>Quantity</th><th>Available</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for book in books | default([],true) %}
+                        <tr>
+                            <td>{{book.id}}</td>
+                            <td>{{book.title}}</td>
+                            <td>{{book.author}}</td>
+                            <td>{{book.category}}</td>
+                            <td>{{book.quantity}}</td>
+                            <td>{{book.available}}</td>
+
+                        </tr>
+                        {%else%}
+                        <tr><td colspan ="6"> No books found. Add your first book above.</td></tr>
+                        <%endfor%}
+
+                    </tbody>
+                </table>
             </div>
         </section>
     </main>
+    <script src  ="{{url_for('static',filename ='js/script.js')}}"></script>
     </body>
 </html>
