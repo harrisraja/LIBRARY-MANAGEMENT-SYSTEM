@@ -4,7 +4,7 @@
     <meta chatset = "UTF-8">
     <meta name = "viewport" content = "width = device-width, initial-scale=.0">
     <title> BOOKNEST - DASHBOARD></title>
-    <link rel = "stylesheet" href="{{url_for('staic',filename='css/style.css')}}">
+    <link rel = "stylesheet" href="{{url_for('static',filename='css/style.css')}}">
 
 </head>    
 
@@ -72,7 +72,7 @@
                     <tr><td>#B003</td><td>Ikigai</td><td>Hector Garcia</td><td>Self Help</td></tr>  
                     
                        <td> <span class="status available">Available</span></td></tr>
-
+                {% endfor %}
                 </tbody>
             </table>
            </div>
@@ -80,7 +80,7 @@
         </section class = "quick-actions">
         <h2>Quick Actions</h2>
         <div class = "actions-container">
-            <a href = "/books" class = "action-card>"<h3>Manage Books</h3>
+            <a href = "/books" class = "action-card"><h3>Manage Books</h3>
                 <p>Add,edit and delete books</p></a>
 
             <a href = "/students" class="action-card"><h3>Issue a Book</h3>
@@ -91,6 +91,7 @@
     </section>
      <footer class = "footer">BOOKNEST LIBRARY MANAGEMENT SYSTEM</footer>
     </main>
-    <script src="{{url_for('ststic',filename='js/script.js')}}"></script>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
 </body>
 </html>
+

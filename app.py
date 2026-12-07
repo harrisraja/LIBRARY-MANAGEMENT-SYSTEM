@@ -145,8 +145,9 @@ def issue_book():
         conn = get_db()
 
         student = conn.execute(" select * from students where student_id = ?",
-                               (book_id,)).fetchone()
-
+                               (student_id,)).fetchone()
+        book=conn.execute("select * from books where id = ?",
+                          (book_id,)).fetchone()    
         if not student:
             flash("Student not found")
 
@@ -175,8 +176,8 @@ def return_book():
     transaction_id = request.form.get("transaction_id")
 
     conn = get_db()
-
-    transaction  = conn.xecute(""" select * from transactions where id = ? and status = ' Issued' """,(transaction_id,)).fetchone()
+  
+    transaction  = conn.excute(""" select * from transactions where id = ? and status = 'Issued' """,(transaction_id,)).fetchone()
 
     if transaction:
         conn.execute(""" update transactions set status = 'Returned', actual_return_date = ?
@@ -203,7 +204,7 @@ def history():
 
     history = conn.execute(""" select
     transactions.id,
-    studentss.name as student_name,
+    students.name as student_name,
     books.title as book_title,
     transactions.issue_date,
     transactions.return_date,
@@ -220,7 +221,7 @@ def history():
         1 for item in history if item["status"] == "Issued")
 
     returned_books = sum(
-        1 for item in history if item["status"] =="Return")
+        1 for item in history if item["status"] == "Return")
     
     overdue_books = sum(
         1 for item in history

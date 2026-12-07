@@ -4,12 +4,10 @@
         <meta charset = "UTF-8">
         <meta name = "viewport" content = "width =device-width,initial-scale=1.0">
         <title>BookNest-Students</title>
-        <link rel = "stylesheet"href="{{url_for('static',filename='css/style.css')}}">
+        <link rel = "stylesheet" href="{{url_for('static',filename='css/style.css')}}">
 
     </head>
     <body>
-
-    </body>
     <aside class = "sidebar">
         <h2>BookNest</h2>
         <nav>
@@ -20,7 +18,7 @@
             <a href ="/history" class ="nav-link">History</a>
 
         </nav>
-        <div class ="sidebar-footer">LibraryManagement<br>version 1.0</div>
+        <div class ="sidebar-footer">LibraryManagement<br>Version 1.0</div>
     </aside>
     <main class ="main-content">
         <header class=""topbar">
@@ -91,7 +89,7 @@
                         <td>{{student.name}}</td>
                         <td>{{student.email}}</td>
                         <td>{{studennt.phone}}</td>
-                        <td>{{student.department</td>
+                        <td>{{student.department}}</td>
 
                     </tr>
                     {%else%}
@@ -105,7 +103,7 @@
 
     </section>
 </main>
-<script src="url_for('static',filename='js/script.js')}}">
+<script src="{{url_for('static',filename='js/script.js')}}">
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang = "en">
     <head>
         <meta charset = "UTF-8">
-        <meta name = "viewport" content ="widtth = device-width, initial-scale=1.0">
+        <meta name = "viewport" content ="widtth = device-width, initial-scale = 1.0">
         <title>BookNest-Books</title>
         <link rel = "stylesheet" href = "{{url_for('static',filename='css/style.css')}}">
 
@@ -23,7 +23,7 @@
         </div>
     </aside>
     <main class = "main-content">
-        <header class = "topbar"
+        <header class = "topbar"></header>
         <div><h2>Book Management</h2><p>Manage your library collection</p></div>
         <div  class = "admin-profile"><div class = "avatar">A</div>Admin</div>
         </header>
@@ -90,7 +90,7 @@
                         </tr>
                         {%else%}
                         <tr><td colspan ="6"> No books found. Add your first book above.</td></tr>
-                        <%endfor%}
+                        {%endfor%}
 
                     </tbody>
                 </table>

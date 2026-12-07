@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function()
         });
 
         //book search
-const booksearch = document.getElementById("booksearch");
+const bookSearch = document.getElementById("bookSearch");
 if(bookSearch)
 {
     bookSearch.addEventListener("keyup",function ()
@@ -85,10 +85,10 @@ function searchTable(tableId, searchValue)
     const searchText =  searchValue.toLowerCase();
     if(rowText.includes(searchText))
     {
-        row.computedStyleMap.display ="";
+        row.style.display ="";
     }
     else{
-        row.computedStyleMap.display = "none";
+        row.style.display = "none";
     }
     
 });
