@@ -139,3 +139,107 @@ def issue_book():
     try:
         issue_day = date.fromisoformat(issue_date)
         return_day = date.fromisoformat(return_date)
+
+        if return_day < issue_day:
+             raise ValueError
+        conn = get_db()
+
+        student = conn.execute(" select * from students where student_id = ?",
+                               (book_id,)).fetchone()
+
+        if not student:
+            flash("Student not found")
+
+        elif not book or book["available"] <=0:
+            flash("Book is not available.")
+
+        else:
+            conn.execute(""" insert into transactions (student_id, book_id, issue_date, return_date, status)
+            values(?, ?, ?, ?, 'Issued')""",(student_id, book_id, issue_date,return_date))
+
+            conn.execute(""" UPDATE books SET available =  available - 1 where id = ?""",(book_id,))
+
+            conn.commit()
+            flash("Book issued successfully!")
+        conn.close()
+
+    except ValueError:
+        flash("please enter valid dates. Return date must not be before issue data.")
+
+    return redirect(url_for("issue"))
+
+# return book
+@app.route("/return_book", methods = ["POST"])
+
+def return_book():
+    transaction_id = request.form.get("transaction_id")
+
+    conn = get_db()
+
+    transaction  = conn.xecute(""" select * from transactions where id = ? and status = ' Issued' """,(transaction_id,)).fetchone()
+
+    if transaction:
+        conn.execute(""" update transactions set status = 'Returned', actual_return_date = ?
+         where id = ?""", (date.today().isoformat(), transaction_id))
+
+        conn.execute(""" update books set available = available + 1 where id = ?""", (transaction["book_id"],))
+
+        conn.commit()
+        flash("Book returned successfully!")
+
+    else:
+        flash("transaction not found or book already returned.")
+
+    conn.close()
+
+    return redirect(url_for("history"))
+
+#history page
+
+@app.route("/history")
+def history():
+
+    conn = get_db()
+
+    history = conn.execute(""" select
+    transactions.id,
+    studentss.name as student_name,
+    books.title as book_title,
+    transactions.issue_date,
+    transactions.return_date,
+    transactions.actual_return_date,
+    transactions.status
+    from transactions
+    join students on transactions.student_id = students.student_id
+    join books on transactions.book_id = books.id
+    order by transactions.id desc""").fetchall()
+
+    total_transactions = len(history)
+
+    currently_issued = sum (
+        1 for item in history if item["status"] == "Issued")
+
+    returned_books = sum(
+        1 for item in history if item["status"] =="Return")
+    
+    overdue_books = sum(
+        1 for item in history
+        if item["status"] == "Issued"
+        and item["return_date"] < date.today().isoformat())
+    
+    conn.close()
+
+    return render_template(
+        "history.html",
+        history = history,
+        total_transactions =total_transactions,
+        currently_issued = currently_issued,
+        returned_books = returned_books,
+        overdue_books = overdue_books
+    )
+
+if __name__ == "__main__":
+    app.run(debug = True)
+
+
+  
