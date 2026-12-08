@@ -177,7 +177,7 @@ def return_book():
 
     conn = get_db()
   
-    transaction  = conn.excute(""" select * from transactions where id = ? and status = 'Issued' """,(transaction_id,)).fetchone()
+    transaction  = conn.execute(""" select * from transactions where id = ? and status = 'Issued' """,(transaction_id,)).fetchone()
 
     if transaction:
         conn.execute(""" update transactions set status = 'Returned', actual_return_date = ?
@@ -221,7 +221,7 @@ def history():
         1 for item in history if item["status"] == "Issued")
 
     returned_books = sum(
-        1 for item in history if item["status"] == "Return")
+        1 for item in history if item["status"] == "Returned")
     
     overdue_books = sum(
         1 for item in history

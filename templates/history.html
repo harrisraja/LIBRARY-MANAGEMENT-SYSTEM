@@ -13,7 +13,7 @@
     <nav>
         <a href ="/" class = "nav-link">Dashboard</a>
         <a href ="/books" class = "nav-link">Books</a>
-        <a href = "/students" class=""nav-link">Students</a>
+        <a href = "/students" class ="nav-link">Students</a>
         <a href ="/issue" class = "nav-link">IssueBooks</a>
         <a href ="/history" class ="nav-link active">History</a>
     </nav>
@@ -32,8 +32,8 @@
         <span>All records</span>
     </div>
     <div class ="stat-card"></div><p>Currently Issued</p><h2>{{currently_issued | default(0)}}</h2>
-        <span>Nont yet returned</span></div>
-    <div class ="stat"><p>ReturnedBooks</p>
+        <span>Nont yet returned</span>
+    <div class ="stat-card"><p>ReturnedBooks</p>
     <h2>{{returned_books|default(0)}}</h2>
 <span>Successfully returned</span></div>
     <div class = "stat-card"><p>Overdue Books</p>
@@ -44,11 +44,11 @@
     <section class="content-card">
         <div class = "section-header">
             <div><h2>Transaction History</h2><p>All book issue and return records</p></div>
-            <input type = "text" id ="historysearch"
+            <input type = "text" id ="historySearch"
             class = "search-input" placeholder = "Search records...">
 
         </div>
-        <div class = "table-conatiner">
+        <div class = "table-container">
             <table id ="historyTable">
                 <thead>
                     <tr>
@@ -62,14 +62,14 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for record in hostory | default([],true)%}
+                    {% for record in history | default([],true)%}
                     <tr>
                         <td>{{record.id}}</td>
                         <td>{{record.student_name}}</td>
-                        <td>{{record.book}}</td>
-                        <td>{{record.iisue_date}}</td>
+                        <td>{{record.book_title}}</td>
+                        <td>{{record.issue_date}}</td>
                         <td>{{record.return_date}}</td>
-                        <td><span class ="status{{'available' if record.status=='Returned' else 'issued'}}">
+                        <td><span class ="status{{'available' if record.status =='Returned' else 'issued'}}">
                             {{record.status}}
                         </span></td>
                     </tr>

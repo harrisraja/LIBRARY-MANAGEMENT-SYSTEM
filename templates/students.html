@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang = "english">
+<html lang = "en">
     <head>
         <meta charset = "UTF-8">
-        <meta name = "viewport" content = "width =device-width,initial-scale=1.0">
+        <meta name = "viewport" content = "width =device-width, initial-scale=1.0">
         <title>BookNest-Students</title>
         <link rel = "stylesheet" href="{{url_for('static',filename='css/style.css')}}">
 
@@ -12,22 +12,22 @@
         <h2>BookNest</h2>
         <nav>
             <a href ="/" class="nav-link">Dashboard</a>
-            <a href ="/book" class ="nav-link">Books</a>
+            <a href ="/books" class ="nav-link">Books</a>
             <a href ="/students" class ="nav-link">Students</a>
-            <a href ="issue" class = "nav-link">Issue</a>
+            <a href ="/issue" class = "nav-link">Issue</a>
             <a href ="/history" class ="nav-link">History</a>
 
         </nav>
         <div class ="sidebar-footer">LibraryManagement<br>Version 1.0</div>
     </aside>
     <main class ="main-content">
-        <header class=""topbar">
+        <header class="topbar">
         <div>
             <h2>Student Management</h2>
             <p>Manage registered library students</p>
         </div>
     <div class="admin-profile"><div class ="avatar">
-        A</div>"</header>
+        A</div></header>
         <section class ="content-card">
             <div class ="section-header"><div><h2>
                 RegisterNewStudent</h2>
@@ -53,7 +53,7 @@
              </div> 
              <div class ="form-group">
                 <label>Phone Number</label>
-                <input type ="tel" name=""phone" placeholder ="Enter phone number">
+                <input type ="tel" name = "phone" placeholder ="Enter phone number">
 
              </div> 
              <div class ="form-group">
@@ -61,7 +61,7 @@
                 <input type ="text" name ="department" placeholder ="Enter Department">
 
              </div>
-             <button type ="submit" class=""primary-btn">Register Student</button>
+             <button type ="submit" class="primary-btn">Register Student</button>
 
             </form>
         </section>
@@ -70,7 +70,7 @@
                 <div><h2>Registered Students</h2>
                 <p>Studentrecords</p></div>
                 <input type ="text" id ="studentSearch"
-                class=""search-input" placeeholder="searchstudents...">
+                class="search-input" placeeholder="searchstudents...">
 
             </div>
             <div class ="table-container">
@@ -83,19 +83,19 @@
                         <th>Department</th>
                     </tr>
                     </thead>
-                    {% for student in students | default[],true %}
+                    </tbody>
+                    {% for student in students | default([], true) %}
                     <tr>
                         <td>{{student.student_id}}</td>
                         <td>{{student.name}}</td>
                         <td>{{student.email}}</td>
-                        <td>{{studennt.phone}}</td>
+                        <td>{{student.phone}}</td>
                         <td>{{student.department}}</td>
 
                     </tr>
-                    {%else%}
+                    {% else %}
                     <tr><td colspan ="5"> No students registered yet.</td></tr>
-
-                    {%elsefor%}
+                    {% endfor %}
                 </tbody>
 
             </table>

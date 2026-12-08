@@ -327,10 +327,10 @@ margin-bottom:8px;
     }
 }
 
-@media(max-width:650px)
+@media(max-width: 650px)
 {
     .sidebar{
-        width:180px;
+        width: 180px;
         padding: 20px 12px;
     }
 

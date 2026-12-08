@@ -2,7 +2,7 @@
 <html lang = "en">
     <head>
         <meta charset  = "UTF-8">
-        <meta name ="vieport" content = "width =device-width, initial-scale 1.0">
+        <meta name ="viewport" content = "width =device-width, initial-scale 1.0">
         <title>BookNest - Issue Books</title>
         <link rel = "stylesheet" href = "{{url_for('static',filename = 'css/style.css')}}">
 
@@ -13,7 +13,7 @@
         <nav>
             <a href = "/" class ="nav-link">Dashboard</a>
             <a href ="/books" class ="nav-link">Books</a>
-            <a href ="/Students" class ="nav-link">Students</a>
+            <a href ="/students" class ="nav-link">Students</a>
             <a href ="/issue" class ="nav-link active">Issue Books</a>
             <a href ="/history" class ="nav-link">History</a>
 
@@ -26,19 +26,20 @@
             <div class ="admin-profile">
                 <div class ="avatar">A</div>Admin
             </div>
-        </header>=
+        </header>
+        <section class =  "content-card"></section>
             <div class ="section-header">
-                <div><h2> Issue a Book <p> Fill in the details to issue a book </p></h2></div>
-                <form action ="/issue_book"mehod = "POST" class ="form-grid">
+                <div><h2> Issue a Book</h2> <p> Fill in the details to issue a book </p></div>
+                <form action ="/issue_book" mehod = "POST" class ="form-grid">
                     <div class="form-group">
                         <label>select Student</label>
-                        <select name ="student_id"required>
-                            <option value ="">choose a Student
-                                {% for student in students[],true%}
+                        <select name ="student_id" required>
+                            <option value ="">choose a Student</option>
+                                {% for student in students| default([],true) %}
                                 <option value = "{{student.student_id}}">
                                     {{student.name}} ({{student.student_id}})
                                 </option>
-                                {%endfor%}
+                                {% endfor %}
                            
                         </select>
                     </div>
@@ -46,15 +47,17 @@
                         <label>Select Book</label>
                         <select name = "book_id"required>
                             <option value ="">Choose a book</option>
-                            {%for book in books| default[],true %}
+                            {%for book in books| default([],true) %}
                             {%if book.available > 0 %}
                             <option value ="{{book.id}}">
-                                {{bbok.title}} ({{book.available}}available)
+                                {{book.title}} ({{book.available}}available)
 
                             </option>
-                            {%endif%}
-                            {%endif%}
+                            {% endif %}
+                            {% endfor %}
                         </select>
+                        <div class = "form-group"><label>Issue Date</label>
+                        <input type = "date" name = "issue_date" required>
                     </div>
                     <div class = "form-group">
                         <label>ReturnDate</label>
@@ -69,9 +72,10 @@
             </section>
             <section class = "content-card">
                 <h2>Issue Instructions</h2>
-                <ul class = instructions">
-                </ul>
+                <ul class = "instructions"><ul>
+    
                 <li> select a registered student</li>
+                
                 <li> Choose a book with available copies.</li>
                 <li>Enter the issue and expected return dates</li>
                 <li>click issue book to submit the record</li>
