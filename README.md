@@ -37,8 +37,8 @@ A book can't be issued if no copies are left, and the return date can't be befor
 You need Python installed.
  
 ```
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/harrisraja/LIBRARY-MANAGEMENT-SYSTEM.git
+cd LIBRARY-MANAGEMENT-SYSTEM
 pip install -r requirements.txt
 python app.py
 ```
