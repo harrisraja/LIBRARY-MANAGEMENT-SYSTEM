@@ -1,102 +1,114 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset = "UTF-8">
-        <meta name = "viewport" content ="width = device-width, initial-scale = 1.0">
-        <title>BookNest-Books</title>
-        <link rel = "stylesheet" href = "{{url_for('static',filename='css/style.css')}}">
-
-    </head>
-    <body>
-    <aside class ="sidebar">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest - Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
         <h2>BookNest</h2>
         <nav>
-            <a href ="/"class="nav-link">Dashboard</a>
-            <a href ="/books" class="nav-link active"> Books </a>
-            <a href ="/students" class="nav-link">Students</a>
-            <a href ="/issue" class="nav-link">Issue Books</a>
-            <a href ="/history" class="nav-link">History</a>
-
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/books" class="nav-link active">Books</a>
+            <a href="/students" class="nav-link">Students</a>
+            <a href="/issue" class="nav-link">Issue Books</a>
+            <a href="/history" class="nav-link">History</a>
         </nav>
-        <div class = "sidebar-footer">Library MANAGEMENT
-            <br>Version  1.0
-        </div>
+        <div class="sidebar-footer">Library Management<br>Version 1.0</div>
     </aside>
-    <main class = "main-content">
-        <header class = "topbar" </header>
-        <div><h2>Book Management</h2><p>Manage your library collection</p></div>
-        <div  class = "admin-profile"><div class = "avatar">A</div>Admin</div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>Book Management</h2>
+                <p>Manage your library collection</p>
+            </div>
+            <div class="admin-profile">
+                <div class="avatar">A</div>Admin
+            </div>
         </header>
-        <section class ="content-card">
-            <div class = "section-header">
-                <div><h2>Add New Book</h2><p>
-                    Enter the book details below
-                </p></div></div>
-                <formm action="/add_book" method ="POST" class ="form-grid">
-                    <div class ="form-group">
-                        <label>Book Name</label>
-                        <input type = "text" name="title" placeholder ="Enter book name" required>
 
-                    </div>
-                    <div class = "form-group">
-                        <label>Author</label>
-                        <input type = "text" name = "author" placeholder = "Enter author name" required>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
 
-                        </div>
-                        <div class = "form-group">
-                            <label>Category</label>
-                            <input type = "text" name = "category" placeholder = "Enter Category" required>
-                                
-                        </div>
-                        <div class ="form-group">
-                            <label>Quantity</label>
-                            <input type ="number" name ="quantity" min = "1" value = "1" required>
-
-                        </div>
-                        <div class = "form-group">
-                            <label>Publisher</label>
-                            <input type ="text" name ="publisher"placeholder="Enter Publisher">
-
-                        </div>
-                        <button type ="submit" class = "primary-btn">AddBook</button>
-
-        
-                </form>
-            
-        </section>
-        <section class = "content-card">
-            <div class = "section-header">
-                <div><h2>All Books</h2><p>Books available in the library</p></div>
-                <input type ="text" id = "bookSearch" placeholder = "Search books..." class = "search-input">
-
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Add New Book</h2>
+                    <p>Enter the book details below</p>
+                </div>
             </div>
 
-            <div class = "table-container">
-                <table id ="booksTable">
+            <form action="/add_book" method="POST" class="form-grid">
+                <div class="form-group">
+                    <label>Book Name</label>
+                    <input type="text" name="title" placeholder="Enter book name" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" name="author" placeholder="Enter author name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category" placeholder="Enter category" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Publisher</label>
+                    <input type="text" name="publisher" placeholder="Enter publisher">
+                </div>
+                <button type="submit" class="primary-btn">Add Book</button>
+            </form>
+        </section>
+
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>All Books</h2>
+                    <p>Books available in the library</p>
+                </div>
+                <input type="text" id="bookSearch" placeholder="Search books..." class="search-input">
+            </div>
+
+            <div class="table-container">
+                <table id="booksTable">
                     <thead>
-                        <tr><th>ID</th><th>Book Name</th><th>Author</th>
-                        <th>Category</th><th>Quantity</th><th>Available</th></tr>
+                        <tr>
+                            <th>ID</th>
+                            <th>Book Name</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Available</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        {% for book in books | default([],true) %}
+                        {% for book in books | default([], true) %}
                         <tr>
-                            <td>{{book.id}}</td>
-                            <td>{{book.title}}</td>
-                            <td>{{book.author}}</td>
-                            <td>{{book.category}}</td>
-                            <td>{{book.quantity}}</td>
-                            <td>{{book.available}}</td>
-
+                            <td>{{ book.id }}</td>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.category }}</td>
+                            <td>{{ book.quantity }}</td>
+                            <td>{{ book.available }}</td>
                         </tr>
-                        {%else%}
-                        <tr><td colspan ="6"> No books found. Add your first book above.</td></tr>
-                        {%endfor%}
-
+                        {% else %}
+                        <tr><td colspan="6">No books found. Add your first book above.</td></tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </div>
         </section>
     </main>
-    <script src  ="{{url_for('static',filename ='js/script.js')}}"></script>
-    </body>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
 </html>
