@@ -1,86 +1,101 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset  = "UTF-8">
-        <meta name ="viewport" content = "width =device-width, initial-scale 1.0">
-        <title>BookNest - Issue Books</title>
-        <link rel = "stylesheet" href = "{{url_for('static',filename = 'css/style.css')}}">
-
-    </head>
-    <body>
-       <aside class = "sidebar">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest - Issue Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
         <h2>BookNest</h2>
         <nav>
-            <a href = "/" class ="nav-link">Dashboard</a>
-            <a href ="/books" class ="nav-link">Books</a>
-            <a href ="/students" class ="nav-link">Students</a>
-            <a href ="/issue" class ="nav-link active">Issue Books</a>
-            <a href ="/history" class ="nav-link">History</a>
-
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/books" class="nav-link">Books</a>
+            <a href="/students" class="nav-link">Students</a>
+            <a href="/issue" class="nav-link active">Issue Books</a>
+            <a href="/history" class="nav-link">History</a>
         </nav>
-        <div class = "sidebar-footer">Library Management<br> Version 1.0</div>
-       </aside>
-     <main class ="main-content">
-        <header class ="topbar">
-            <div><h2>IssueBooks</h2><p> Issue books to registered students</p></div>
-            <div class ="admin-profile">
-                <div class ="avatar">A</div>Admin
+        <div class="sidebar-footer">Library Management<br>Version 1.0</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>Issue Books</h2>
+                <p>Issue books to registered students</p>
+            </div>
+            <div class="admin-profile">
+                <div class="avatar">A</div>Admin
             </div>
         </header>
-        <section class =  "content-card"></section>
-            <div class ="section-header">
-                <div><h2> Issue a Book</h2> <p> Fill in the details to issue a book </p></div>
-                <form action ="/issue_book" mehod = "POST" class ="form-grid">
-                    <div class="form-group">
-                        <label>select Student</label>
-                        <select name ="student_id" required>
-                            <option value ="">choose a Student</option>
-                                {% for student in students| default([],true) %}
-                                <option value = "{{student.student_id}}">
-                                    {{student.name}} ({{student.student_id}})
-                                </option>
-                                {% endfor %}
-                           
-                        </select>
-                    </div>
-                    <div class = "form-group">
-                        <label>Select Book</label>
-                        <select name = "book_id"required>
-                            <option value ="">Choose a book</option>
-                            {%for book in books| default([],true) %}
-                            {%if book.available > 0 %}
-                            <option value ="{{book.id}}">
-                                {{book.title}} ({{book.available}}available)
 
-                            </option>
-                            {% endif %}
-                            {% endfor %}
-                        </select>
-                        <div class = "form-group"><label>Issue Date</label>
-                        <input type = "date" name = "issue_date" required>
-                    </div>
-                    <div class = "form-group">
-                        <label>ReturnDate</label>
-                        <input type = "date" name ="return_date"required>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
 
-                    </div>
-                    <button type = "submit" class = "primary-btn">
-                        Issue Book
-                    </button>
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Issue a Book</h2>
+                    <p>Fill in the details to issue a book</p>
+                </div>
+            </div>
 
-                </form>
-            </section>
-            <section class = "content-card">
-                <h2>Issue Instructions</h2>
-                <ul class = "instructions"><ul>
-    
-                <li> select a registered student</li>
-                
-                <li> Choose a book with available copies.</li>
-                <li>Enter the issue and expected return dates</li>
-                <li>click issue book to submit the record</li>
-            </section>
-</main>
-<script src="{{url_for('static',filename='js/script.js')}}"></script>
+            <form action="/issue_book" method="POST" class="form-grid">
+                <div class="form-group">
+                    <label>Select Student</label>
+                    <select name="student_id" required>
+                        <option value="">Choose a student</option>
+                        {% for student in students | default([], true) %}
+                        <option value="{{ student.student_id }}">
+                            {{ student.name }} ({{ student.student_id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Book</label>
+                    <select name="book_id" required>
+                        <option value="">Choose a book</option>
+                        {% for book in books | default([], true) %}
+                        {% if book.available > 0 %}
+                        <option value="{{ book.id }}">
+                            {{ book.title }} ({{ book.available }} available)
+                        </option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Issue Date</label>
+                    <input type="date" name="issue_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Return Date</label>
+                    <input type="date" name="return_date" required>
+                </div>
+
+                <button type="submit" class="primary-btn">Issue Book</button>
+            </form>
+        </section>
+
+        <section class="content-card">
+            <h2>Issue Instructions</h2>
+            <ul class="instructions">
+                <li>Select a registered student.</li>
+                <li>Choose a book with available copies.</li>
+                <li>Enter the issue and expected return dates.</li>
+                <li>Click Issue Book to submit the record.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
